@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Услуги и цены — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Услуги и цены</h1>
+<p>Мы оказываем полный спектр ветеринарных услуг для домашних животных. Ниже представлен прайс-лист на основные услуги. Точная стоимость определяется после осмотра.</p>
+<div class="grid grid-2">
+{% for s in services %}
+<article class="card service-card">
+    <div class="card-icon">{{ s.icon }}</div>
+    <h3>{{ s.title }}</h3>
+    <p>{{ s.description }}</p>
+    <p class="price">от {{ s.price }} ₽</p>
+    <a href="{% url 'appointment' %}" class="btn-primary">Записаться</a>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Карта сайта — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Карта сайта</h1>
+<ul class="sitemap">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li><a href="{% url 'about' %}">О клинике</a></li>
+    <li><a href="{% url 'services' %}">Услуги</a>
+        <ul>{% for s in services %}<li>{{ s.icon }} {{ s.title }}</li>{% endfor %}</ul>
+    </li>
+    <li><a href="{% url 'doctors' %}">Врачи</a>
+        <ul>{% for d in doctors %}<li><a href="{{ d.get_absolute_url }}">{{ d.full_name }}</a></li>{% endfor %}</ul>
+    </li>
+    <li><a href="{% url 'articles' %}">Статьи</a>
+        <ul>{% for a in articles %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% endfor %}</ul>
+    </li>
+    <li><a href="{% url 'news' %}">Новости</a>
+        <ul>{% for n in news_list %}<li><a href="{{ n.get_absolute_url }}">{{ n.title }}</a></li>{% endfor %}</ul>
+    </li>
+    <li><a href="{% url 'reviews' %}">Отзывы</a></li>
+    <li><a href="{% url 'faq' %}">FAQ</a></li>
+    <li><a href="{% url 'prices' %}">Прайс-лист</a></li>
+    <li><a href="{% url 'licenses' %}">Лицензии</a></li>
+    <li><a href="{% url 'appointment' %}">Онлайн-запись</a></li>
+    <li><a href="{% url 'contacts' %}">Контакты</a></li>
+</ul>
+{% endblock %}

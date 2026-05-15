@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Забота о здоровье ваших питомцев</h1>
+        <p>Современная ветеринарная клиника «ВетДруг» — опытные врачи, новейшее оборудование, чуткое отношение к каждому пациенту. Работаем 7 дней в неделю.</p>
+        <a href="{% url 'appointment' %}" class="btn-primary big">Записаться на приём</a>
+    </div>
+    <div class="hero-img">🐶🐱🐰</div>
+</section>
+
+<section>
+    <h2>Наши услуги</h2>
+    <div class="grid grid-3">
+        {% for s in services %}
+        <article class="card">
+            <div class="card-icon">{{ s.icon }}</div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.short_description }}</p>
+            <p class="price">от {{ s.price }} ₽</p>
+        </article>
+        {% endfor %}
+    </div>
+    <p style="margin-top:20px;text-align:center;"><a href="{% url 'services' %}" class="btn-link">Все услуги и цены →</a></p>
+</section>
+
+<section>
+    <h2>Наши врачи</h2>
+    <div class="grid grid-4">
+        {% for d in doctors %}
+        <article class="card doctor-card">
+            <div class="card-icon">👨‍⚕️</div>
+            <h3><a href="{{ d.get_absolute_url }}">{{ d.full_name }}</a></h3>
+            <p>{{ d.specialty }}</p>
+            <p>Стаж: {{ d.experience_years }} лет</p>
+        </article>
+        {% endfor %}
+    </div>
+    <p style="margin-top:20px;text-align:center;"><a href="{% url 'doctors' %}" class="btn-link">Все врачи →</a></p>
+</section>
+
+<section>
+    <h2>Полезные статьи</h2>
+    <div class="grid grid-3">
+        {% for a in articles %}
+        <article class="card">
+            <h3><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></h3>
+            <p>{{ a.summary }}</p>
+            <a href="{{ a.get_absolute_url }}" class="btn-link">Читать →</a>
+        </article>
+        {% endfor %}
+    </div>
+    <p style="margin-top:20px;text-align:center;"><a href="{% url 'articles' %}" class="btn-link">Все статьи →</a></p>
+</section>
+
+<section>
+    <h2>Новости клиники</h2>
+    <div class="grid grid-3">
+        {% for n in news %}
+        <article class="card">
+            <small>{{ n.created_at|date:"d.m.Y" }}</small>
+            <h3><a href="{{ n.get_absolute_url }}">{{ n.title }}</a></h3>
+            <p>{{ n.summary }}</p>
+        </article>
+        {% endfor %}
+    </div>
+    <p style="margin-top:20px;text-align:center;"><a href="{% url 'news' %}" class="btn-link">Все новости →</a></p>
+</section>
+{% endblock %}

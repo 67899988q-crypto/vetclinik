@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Часто задаваемые вопросы — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Часто задаваемые вопросы</h1>
+{% for f in faqs %}
+<article class="card" style="margin-bottom:16px;">
+    <h3>{{ f.question }}</h3>
+    <p>{{ f.answer }}</p>
+</article>
+{% empty %}
+<p>Раздел FAQ пока пуст.</p>
+{% endfor %}
+<p style="margin-top:30px;">Не нашли ответа? <a href="{% url 'contacts' %}">Напишите нам</a> или позвоните по телефону {{ SITE_PHONE }}.</p>
+{% endblock %}

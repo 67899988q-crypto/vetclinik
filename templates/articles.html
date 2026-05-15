@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Полезные статьи — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Полезные статьи</h1>
+<p>Наши врачи делятся знаниями о здоровье, питании и уходе за домашними животными.</p>
+<div class="grid grid-2">
+{% for a in articles %}
+<article class="card">
+    <small>{{ a.created_at|date:"d.m.Y" }}</small>
+    <h2><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></h2>
+    <p>{{ a.summary }}</p>
+    <a href="{{ a.get_absolute_url }}" class="btn-link">Читать полностью →</a>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

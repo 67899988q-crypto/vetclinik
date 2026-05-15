@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Отзывы — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Отзывы наших клиентов</h1>
+<p>Мы ценим обратную связь от наших посетителей. Вот что говорят о нас владельцы питомцев:</p>
+{% for r in reviews %}
+<article class="card" style="margin-bottom:20px;">
+    <div style="font-size:1.3rem;margin-bottom:8px;">
+        {% for i in "12345" %}{% if forloop.counter <= r.rating %}⭐{% else %}☆{% endif %}{% endfor %}
+    </div>
+    <p>{{ r.text }}</p>
+    <p style="margin-top:12px;"><strong>{{ r.author_name }}</strong> и питомец <strong>{{ r.pet_name }}</strong></p>
+    <small>{{ r.created_at|date:"d.m.Y" }}</small>
+</article>
+{% empty %}
+<p>Отзывов пока нет. Будьте первым!</p>
+{% endfor %}
+{% endblock %}

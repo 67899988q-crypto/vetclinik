@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor.full_name }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<a href="{% url 'doctors' %}">← Ко всем врачам</a>
+<h1>{{ doctor.full_name }}</h1>
+<p><strong>{{ doctor.specialty }}</strong> | Стаж: {{ doctor.experience_years }} лет</p>
+<h2>Образование</h2>
+{{ doctor.education|linebreaks }}
+<h2>О враче</h2>
+{{ doctor.bio|linebreaks }}
+<p style="margin-top:30px;"><a href="{% url 'appointment' %}" class="btn-primary big">Записаться к врачу</a></p>
+{% endblock %}

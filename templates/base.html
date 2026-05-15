@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ SITE_NAME }} — ветеринарная клиника{% endblock %}</title>
+    <meta name="description" content="{% block meta_desc %}Ветеринарная клиника ВетДруг — лечение, вакцинация, хирургия, УЗИ, груминг. Онлайн-запись на приём.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accessible.css' %}">
+</head>
+<body class="theme-default">
+
+<!-- Панель доступности (ГОСТ Р 52872-2012) -->
+<div class="accessibility-bar" aria-label="Панель настроек доступности">
+    <div class="container" style="display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button onclick="toggleAccessible()" aria-label="Версия для слабовидящих">👁 Версия для слабовидящих</button>
+        <div class="a11y-controls" id="a11yControls" hidden>
+            <span>Размер шрифта:</span>
+            <button onclick="setFont('normal')">A</button>
+            <button onclick="setFont('large')">A+</button>
+            <button onclick="setFont('xlarge')">A++</button>
+            <span>Цвет:</span>
+            <button onclick="setScheme('bw')" class="scheme-bw">Ч/Б</button>
+            <button onclick="setScheme('wb')" class="scheme-wb">Б/Ч</button>
+            <button onclick="setScheme('beige')" class="scheme-beige">Беж.</button>
+            <button onclick="toggleImages()">Изобр. вкл/выкл</button>
+            <button onclick="resetA11y()">Сброс</button>
+        </div>
+    </div>
+</div>
+
+<!-- Шапка сайта -->
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{% url 'home' %}" class="logo">🐾 {{ SITE_NAME }}</a>
+        <nav class="main-nav" aria-label="Основное меню">
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'about' %}">О клинике</a>
+            <a href="{% url 'services' %}">Услуги</a>
+            <a href="{% url 'doctors' %}">Врачи</a>
+            <a href="{% url 'articles' %}">Статьи</a>
+            <a href="{% url 'news' %}">Новости</a>
+            <a href="{% url 'reviews' %}">Отзывы</a>
+            <a href="{% url 'faq' %}">FAQ</a>
+            <a href="{% url 'contacts' %}">Контакты</a>
+        </nav>
+        <div class="header-actions">
+            <form action="{% url 'search' %}" method="get" class="search-form" role="search">
+                <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск по сайту" value="{{ request.GET.q }}">
+                <button type="submit" aria-label="Найти">🔍</button>
+            </form>
+            {% if user.is_authenticated %}
+                <span class="user-greeting">{{ user.first_name|default:user.username }}</span>
+                <form action="{% url 'logout' %}" method="post" style="display:inline">{% csrf_token %}
+                    <button type="submit" class="btn-link">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}" class="btn-accent">Регистрация</a>
+            {% endif %}
+            <a href="{% url 'appointment' %}" class="btn-primary">Записаться</a>
+        </div>
+    </div>
+</header>
+
+<!-- Баннер акций -->
+<div class="banner" role="region" aria-label="Баннер акции">
+    <div class="container">🎉 Акция апреля: вакцинация со скидкой 20% — <a href="{% url 'news' %}">подробнее</a></div>
+</div>
+
+<!-- Сообщения -->
+{% if messages %}
+<div class="container messages">
+    {% for m in messages %}
+    <div class="msg msg-{{ m.tags }}" role="alert">{{ m }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Основной контент -->
+<main class="container main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Подвал -->
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <h4>{{ SITE_NAME }}</h4>
+            <p>Ветеринарная клиника полного цикла. Любим животных так же, как и вы.</p>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <p>📞 {{ SITE_PHONE }}</p>
+            <p>✉ {{ SITE_EMAIL }}</p>
+            <p>📍 {{ SITE_ADDRESS }}</p>
+            <p>🕒 {{ SITE_HOURS }}</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <a href="{% url 'sitemap_page' %}">Карта сайта</a><br>
+            <a href="{% url 'about' %}">О клинике</a><br>
+            <a href="{% url 'prices' %}">Прайс-лист</a><br>
+            <a href="{% url 'licenses' %}">Лицензии</a><br>
+            <a href="{% url 'contacts' %}">Контакты</a>
+        </div>
+    </div>
+    <div class="container copyright">© 2026 {{ SITE_NAME }}. Разработка: Цицера Т.В.</div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

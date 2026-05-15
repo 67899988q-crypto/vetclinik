@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Наши врачи — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Наши врачи</h1>
+<p>В клинике «ВетДруг» работают 6 специалистов с опытом от 6 до 12 лет. Каждый врач регулярно повышает квалификацию и участвует в профессиональных конференциях.</p>
+<div class="grid grid-3">
+{% for d in doctors %}
+<article class="card doctor-card">
+    <div class="card-icon">👨‍⚕️</div>
+    <h3><a href="{{ d.get_absolute_url }}">{{ d.full_name }}</a></h3>
+    <p><strong>{{ d.specialty }}</strong></p>
+    <p>Стаж: {{ d.experience_years }} лет</p>
+    <a href="{{ d.get_absolute_url }}" class="btn-link">Подробнее →</a>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

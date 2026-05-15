@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Страница не найдена — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="error-page">
+    <h1>404</h1>
+    <p style="font-size:2rem">🐾 Упс! Страница убежала погулять</p>
+    <p>К сожалению, запрошенная страница не найдена. Возможно, она была перемещена или удалена.</p>
+    <div style="margin-top:30px;">
+        <a href="{% url 'home' %}" class="btn-primary big">На главную</a>
+        <a href="{% url 'sitemap_page' %}" class="btn-link" style="margin-left:20px;">Открыть карту сайта</a>
+    </div>
+</div>
+{% endblock %}

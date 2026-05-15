@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Контакты — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Контакты</h1>
+<div class="grid grid-2">
+    <div>
+        <h2>Как нас найти</h2>
+        <p>📍 <strong>Адрес:</strong> {{ SITE_ADDRESS }}</p>
+        <p>📞 <strong>Телефон:</strong> {{ SITE_PHONE }}</p>
+        <p>✉ <strong>Email:</strong> {{ SITE_EMAIL }}</p>
+        <p>🕒 <strong>Режим работы:</strong> {{ SITE_HOURS }}</p>
+        <h2 style="margin-top:30px;">Как добраться</h2>
+        <p>Мы расположены в центре города, в 5 минутах ходьбы от станции метро «Баррикадная». Рядом есть парковка для автомобилей. Вход в клинику — со двора, первый этаж, вывеска «ВетДруг».</p>
+    </div>
+    <div>
+        <h2>Напишите нам</h2>
+        <form method="post" class="form">{% csrf_token %}
+            {% for f in form %}
+            <div class="form-field">
+                <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+                {{ f }}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn-primary">Отправить сообщение</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

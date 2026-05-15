@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<a href="{% url 'articles' %}">← Все статьи</a>
+<article>
+    <h1>{{ article.title }}</h1>
+    <p class="article-meta">{{ article.created_at|date:"d.m.Y" }} | Автор: {{ article.author.get_full_name|default:article.author.username }}</p>
+    <div class="article-body">{{ article.content|linebreaks }}</div>
+</article>
+<p style="margin-top:30px;"><a href="{% url 'appointment' %}" class="btn-primary">Запишитесь на приём</a></p>
+{% endblock %}

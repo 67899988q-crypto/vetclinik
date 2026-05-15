@@ -1,0 +1,46 @@
+/* === ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ (ГОСТ Р 52872-2012) === */
+body.a11y-on { font-family: Arial, sans-serif !important; }
+body.a11y-on .card, body.a11y-on .hero { box-shadow: none !important; border: 2px solid currentColor; }
+
+/* Отключение изображений */
+body.a11y-on.no-images img { display: none !important; }
+
+/* Размеры шрифтов */
+body.font-large { font-size: 20px !important; }
+body.font-xlarge { font-size: 24px !important; }
+body.font-large .main-content h1 { font-size: 2.2rem; }
+body.font-xlarge .main-content h1 { font-size: 2.6rem; }
+
+/* Схема: Чёрным по белому */
+body.scheme-bw { background: #fff !important; color: #000 !important; }
+body.scheme-bw a, body.scheme-bw .logo, body.scheme-bw h1, body.scheme-bw h2, body.scheme-bw h3, body.scheme-bw h4 { color: #000 !important; }
+body.scheme-bw .btn-primary, body.scheme-bw .btn-accent { background: #000 !important; color: #fff !important; border: 2px solid #000; }
+body.scheme-bw .site-header, body.scheme-bw .card { background: #fff !important; border: 1px solid #000; }
+body.scheme-bw .site-footer { background: #fff !important; color: #000 !important; border-top: 2px solid #000; }
+body.scheme-bw .site-footer a { color: #000 !important; text-decoration: underline; }
+body.scheme-bw .banner { background: #ddd !important; color: #000 !important; }
+body.scheme-bw .banner a { color: #000 !important; }
+body.scheme-bw .accessibility-bar { background: #333 !important; }
+body.scheme-bw .price { color: #000 !important; }
+
+/* Схема: Белым по чёрному */
+body.scheme-wb { background: #000 !important; color: #fff !important; }
+body.scheme-wb a, body.scheme-wb .logo, body.scheme-wb h1, body.scheme-wb h2, body.scheme-wb h3, body.scheme-wb h4 { color: #fff !important; }
+body.scheme-wb .btn-primary, body.scheme-wb .btn-accent { background: #fff !important; color: #000 !important; }
+body.scheme-wb .site-header, body.scheme-wb .card { background: #111 !important; color: #fff !important; border: 1px solid #555; }
+body.scheme-wb .site-footer { background: #111 !important; border-top: 1px solid #555; }
+body.scheme-wb .site-footer a { color: #fff !important; text-decoration: underline; }
+body.scheme-wb .banner { background: #333 !important; }
+body.scheme-wb input, body.scheme-wb select, body.scheme-wb textarea { background: #222 !important; color: #fff !important; border-color: #555 !important; }
+body.scheme-wb .price { color: #fff !important; }
+
+/* Схема: Бежевая */
+body.scheme-beige { background: #f5ecd7 !important; color: #4b3a1a !important; }
+body.scheme-beige a, body.scheme-beige h1, body.scheme-beige h2, body.scheme-beige h3, body.scheme-beige h4 { color: #4b3a1a !important; }
+body.scheme-beige .site-header, body.scheme-beige .card { background: #f5ecd7 !important; border: 1px solid #4b3a1a; }
+body.scheme-beige .site-footer { background: #4b3a1a !important; color: #f5ecd7 !important; }
+body.scheme-beige .btn-primary { background: #4b3a1a !important; color: #f5ecd7 !important; }
+body.scheme-beige .price { color: #4b3a1a !important; }
+
+/* Индикатор фокуса для навигации с клавиатуры */
+*:focus { outline: 3px solid #F5A623 !important; outline-offset: 2px; }

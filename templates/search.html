@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Поиск: {{ q }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Результаты поиска{% if q %}: «{{ q }}»{% endif %}</h1>
+{% if not q %}
+<p>Введите запрос в строке поиска в шапке сайта.</p>
+{% else %}
+    {% if results.services %}
+    <h2>Услуги</h2>
+    <ul>{% for s in results.services %}<li>{{ s.icon }} {{ s.title }} — от {{ s.price }} ₽</li>{% endfor %}</ul>
+    {% endif %}
+    {% if results.articles %}
+    <h2>Статьи</h2>
+    <ul>{% for a in results.articles %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if results.news %}
+    <h2>Новости</h2>
+    <ul>{% for n in results.news %}<li><a href="{{ n.get_absolute_url }}">{{ n.title }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if results.doctors %}
+    <h2>Врачи</h2>
+    <ul>{% for d in results.doctors %}<li><a href="{{ d.get_absolute_url }}">{{ d.full_name }}</a> — {{ d.specialty }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if not results.services and not results.articles and not results.news and not results.doctors %}
+    <p>По вашему запросу ничего не найдено. Попробуйте изменить запрос.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

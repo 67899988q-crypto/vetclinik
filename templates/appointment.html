@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Онлайн-запись на приём — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Онлайн-запись на приём</h1>
+<p>Заполните форму ниже, и мы свяжемся с вами в течение часа для подтверждения записи. Вы также можете позвонить по телефону {{ SITE_PHONE }}.</p>
+<form method="post" class="form">{% csrf_token %}
+    {% for f in form %}
+    <div class="form-field">
+        <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+        {{ f }}
+        {% if f.help_text %}<small class="help-text">{{ f.help_text }}</small>{% endif %}
+        {% if f.errors %}<div class="errors">{{ f.errors }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn-primary big">Отправить заявку</button>
+</form>
+{% endblock %}
