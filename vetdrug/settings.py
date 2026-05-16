@@ -2,12 +2,9 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-SECRET_KEY = 'django-insecure-vetdrug-2026-tsitsera-tv-practice-key'
-
-DEBUG = True
-
-ALLOWED_HOSTS = ['*']
+DEBUG = False
+ALLOWED_HOSTS = ['tamaraTsisera.pythonanywhere.com', '127.0.0.1', 'localhost']
+CSRF_TRUSTED_ORIGINS = ['https://tamaraTsisera.pythonanywhere.com']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
